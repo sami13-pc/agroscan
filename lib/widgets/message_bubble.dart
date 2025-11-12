@@ -1,16 +1,19 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class MessageBubble extends StatelessWidget {
   final bool isUser;
   final String message;
   final File? imageFile;
+  final String? imageUrl;
 
   const MessageBubble({
     super.key,
     required this.isUser,
     required this.message,
     this.imageFile,
+    this.imageUrl,
   });
 
   @override
@@ -32,12 +35,14 @@ class MessageBubble extends StatelessWidget {
     return Column(
       crossAxisAlignment: alignment,
       children: [
-        if (imageFile != null)
+        if (imageFile != null || (imageUrl != null && imageUrl!.isNotEmpty))
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.file(imageFile!, height: 150, fit: BoxFit.cover),
+              child: imageFile != null
+                  ? Image.file(imageFile!, height: 150, fit: BoxFit.cover)
+                  : Image.network(imageUrl!, height: 150, fit: BoxFit.cover),
             ),
           ),
         Container(
@@ -54,7 +59,10 @@ class MessageBubble extends StatelessWidget {
               ),
             ],
           ),
-          child: Text(message),
+          child: Text(
+            message,
+            style: GoogleFonts.poppins(),
+          ),
         ),
       ],
     );
