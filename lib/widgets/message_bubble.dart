@@ -53,7 +53,7 @@ class MessageBubble extends StatelessWidget {
             borderRadius: borderRadius,
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.3),
+                color: Colors.grey.withOpacity(0.5),
                 blurRadius: 4,
                 offset: const Offset(1, 2),
               ),

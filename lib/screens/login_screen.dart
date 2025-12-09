@@ -1,7 +1,7 @@
 // lib/screens/login_screen.dart
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
-import '../utils/constants.dart';
+
 import 'chat_screen.dart';
 import 'register_screen.dart';
 
@@ -35,7 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(primaryColor),
+       backgroundColor: Color(0xFF1B5E20),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
