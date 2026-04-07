@@ -1,0 +1,9 @@
+.dart_tool
+.git
+.idea
+.pub-cache
+.trunk
+.vscode
+build
+coverage
+ios/Flutter/.last_build_id

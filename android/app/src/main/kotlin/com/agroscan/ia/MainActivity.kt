@@ -1,4 +1,4 @@
-package com.example.books_mobile
+package com.agroscan.ia
 
 import io.flutter.embedding.android.FlutterActivity
 

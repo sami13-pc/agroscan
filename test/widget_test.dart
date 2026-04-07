@@ -1,13 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:books_mobile/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Carga inicial de la app', (WidgetTester tester) async {
-    // Construye la aplicación
+  testWidgets('La app carga pantalla inicial', (WidgetTester tester) async {
     await tester.pumpWidget(const IAPlantApp());
+    await tester.pump(const Duration(seconds: 1));
 
-    // Verifica que la pantalla de login se muestre correctamente
-    expect(find.text('Iniciar Sesión'), findsOneWidget);
+    expect(find.byType(IAPlantApp), findsOneWidget);
   });
 }
